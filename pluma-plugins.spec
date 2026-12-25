@@ -5,7 +5,8 @@ Version:	1.28.0
 Release:	1
 License:	GPL v2+
 Group:		X11/Applications/Editors
-Source0:	https://pub.mate-desktop.org/releases/1.28/%{name}-%{version}.tar.xz
+#Source0Download: https://github.com/mate-desktop/pluma-plugins/releases
+Source0:	https://github.com/mate-desktop/pluma-plugins/releases/download/v%{version}/%{name}-%{version}.tar.xz
 # Source0-md5:	ec095a1c4000d261b6b85fb5b96a921b
 URL:		https://wiki.mate-desktop.org/mate-desktop/components/pluma-plugins/
 BuildRequires:	autoconf >= 2.63
@@ -34,16 +35,16 @@ BuildRequires:	vte >= 0.38
 BuildRequires:	xz
 BuildRequires:	yelp-tools
 Requires(post,postun):	glib2 >= 1:2.32.0
-Requires:	glib2 >= 1:2.32.0
-Requires:	gtk+3 >= 3.9.0
-Requires:	gtksourceview4 >= 4.0.2
-Requires:	libpeas >= 1.7.0
-Requires:	libpeas-gtk >= 1.7.0
-Requires:	pluma >= 1.25.3
+Requires:	glib2%{?_isa} >= 1:2.32.0
+Requires:	gtk+3%{?_isa} >= 3.9.0
+Requires:	gtksourceview4%{?_isa} >= 4.0.2
+Requires:	libpeas%{?_isa} >= 1.7.0
+Requires:	libpeas-gtk%{?_isa} >= 1.7.0
+Requires:	pluma%{?_isa} >= 1.25.3
 Requires:	python3 >= 1:3
 Requires:	python3-dbus >= 0.82
 Requires:	python3-pygobject3 >= 3.0
-Requires:	vte >= 0.38
+Requires:	vte%{?_isa} >= 0.38
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
 
 %description
@@ -98,15 +99,15 @@ rm -rf $RPM_BUILD_ROOT
 %{_libdir}/pluma/plugins/__pycache__/gpdefs.cpython-*.py[co]
 
 # C plugins
-%attr(755,root,root) %{_libdir}/pluma/plugins/libbookmarks.so
+%{_libdir}/pluma/plugins/libbookmarks.so
 %{_libdir}/pluma/plugins/bookmarks.plugin
 %{_datadir}/metainfo/pluma-bookmarks.metainfo.xml
 
-%attr(755,root,root) %{_libdir}/pluma/plugins/libquickhighlight.so
+%{_libdir}/pluma/plugins/libquickhighlight.so
 %{_libdir}/pluma/plugins/quickhighlight.plugin
 %{_datadir}/metainfo/pluma-quickhighlight.metainfo.xml
 
-%attr(755,root,root) %{_libdir}/pluma/plugins/libwordcompletion.so
+%{_libdir}/pluma/plugins/libwordcompletion.so
 %{_libdir}/pluma/plugins/wordcompletion.plugin
 %{_datadir}/glib-2.0/schemas/org.mate.pluma.plugins.wordcompletion.gschema.xml
 
